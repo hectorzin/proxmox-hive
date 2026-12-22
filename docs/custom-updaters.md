@@ -82,3 +82,10 @@ Alternatively use `{"type":"link","url":"https://example.org/changelog"}`
 as the value of `releaseNotes` for an external HTTPS link. Hive validates
 these fields and never fetches an arbitrary link. Invalid metadata is ignored.
 The viewer requires the separate release notes feature.
+
+## Display versions
+
+Optional `currentDisplayVersion` and `newDisplayVersion` strings provide
+human-readable labels. Hive keeps `currentVersion` and `newVersion` for
+verification. Set `rebuild: true` to indicate a new build of the same version.
+Without display labels, Hive shows the original version values.
