@@ -513,6 +513,7 @@ function SiteSettings({ site, onSaved, onDeleted }) {
   const [vmLoading, setVmLoading] = useState(false)
   const [vmError, setVmError] = useState(null)
   const [platforms, setPlatforms] = useState([])
+  const [detection, setDetection] = useState({})
   const [saving, setSaving] = useState(false)
   const [saved, setSaved] = useState(false)
   const [saveError, setSaveError] = useState(null)
@@ -573,6 +574,20 @@ function SiteSettings({ site, onSaved, onDeleted }) {
       obj[last] = value
       return next
     })
+  }
+
+  async function detectPlatform(vmid) {
+    setDetection(prev => ({ ...prev, [vmid]: 'Detecting…' }))
+    try {
+      const r = await fetch(`/api/sites/${site.id}/vms/${vmid}/detect-platform`, { method: 'POST' })
+      const data = await r.json()
+      if (!r.ok) throw new Error(data.error || 'Detection failed')
+      if (data.type) {
+        setConfig(prev => ({ ...prev, vmPlatforms: { ...prev.vmPlatforms,
+          [vmid]: { ...prev.vmPlatforms?.[vmid], type: data.type } } }))
+      }
+      setDetection(prev => ({ ...prev, [vmid]: data.type ? 'Platform detected. Save settings to apply.' : 'No supported appliance detected.' }))
+    } catch (e) { setDetection(prev => ({ ...prev, [vmid]: e.message })) }
   }
 
   async function fixSudo() {
@@ -696,7 +711,7 @@ function SiteSettings({ site, onSaved, onDeleted }) {
       </Section>
 
       {/* VMs */}
-      <Section title="Monitored VMs" description="QEMU VMs with the guest agent installed. Select a platform for appliances that manage their own updates, or use automatic detection. Untick a VM to leave it out of checks.">
+      <Section title="Monitored VMs" description="QEMU VMs with the guest agent installed. Select a platform for appliances that manage their own updates, or detect it once on demand. Untick a VM to leave it out of checks.">
         <ContainerList
           items={vmList}
           selectedSet={vmMonitoredSet}
@@ -712,16 +727,19 @@ function SiteSettings({ site, onSaved, onDeleted }) {
             return (
               <div className="space-y-2 border-t border-border pt-3">
                 <label className="label" htmlFor={`vm-platform-${vmid}`}>Update platform</label>
-                <select id={`vm-platform-${vmid}`} className="input" value={setting.type || 'auto'} onChange={e => {
+                <select id={`vm-platform-${vmid}`} className="input" value={setting.type || 'linux'} onChange={e => {
                   const type = e.target.value
                   const next = { ...(config.vmPlatforms || {}) }
-                  if (type === 'auto') delete next[String(vmid)]
+                  if (type === 'linux') delete next[String(vmid)]
                   else next[String(vmid)] = { type, updateUrl: setting.updateUrl || '' }
                   update('vmPlatforms', next)
                 }}>
-                  <option value="auto">Auto / standard Linux</option>
+                  <option value="linux">Standard Linux</option>
                   {platforms.map(p => <option key={p.id} value={p.id}>{p.label}</option>)}
                 </select>
+                <button type="button" className="btn-ghost text-xs" disabled={detection[vmid] === 'Detecting…'}
+                  onClick={() => detectPlatform(vmid)}>Detect platform</button>
+                {detection[vmid] && <p className="text-xs text-muted" role="status">{detection[vmid]}</p>}
                 {platform && (
                   <div>
                     <label className="label" htmlFor={`vm-url-${vmid}`}>Update page URL (optional)</label>
