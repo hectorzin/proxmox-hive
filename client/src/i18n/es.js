@@ -78,7 +78,7 @@ export default {
   "Release notes": "Notas de la versión",
   "⚠ Breaking changes": "⚠ Cambios incompatibles",
   "Notes": "Notas",
-  "{name}: changelog {state}": "{name}: registro de cambios {state}",
+  "{name}: changelog {state}": "{name}: registro de cambios: {state}",
   "check unavailable": "comprobación no disponible",
   "check incomplete": "comprobación incompleta",
   "Manual": "Manual",
@@ -438,5 +438,5 @@ export default {
   "{label} · managed by its own interface": "{label} · se gestiona desde su propia interfaz",
   "Open update page ↗": "Abrir actualizaciones ↗",
   "Set the update page URL in Settings → Monitored VMs.": "Configura la URL de la página de actualización en Ajustes → Máquinas virtuales supervisadas.",
-  "QEMU VMs with the guest agent installed. Linux VMs are updated through it; Windows VMs are listed but not checked. Detect platforms for all running VMs at once, or select them manually. Detected appliances are selected for monitoring. Review and save your settings. Untick a VM to leave it out of update checks.": "VM QEMU con el agente invitado instalado. Las VM Linux se actualizan a través de él; las VM Windows aparecen en la lista, pero no se comprueban. Detecta las plataformas de todas las VM activas a la vez o selecciónalas manualmente. Los sistemas detectados se seleccionan para supervisarlos. Revisa y guarda los ajustes. Desmarca una VM para excluirla de las comprobaciones de actualizaciones.",
+  "QEMU VMs with the guest agent installed. Linux VMs are updated through it; Windows VMs are listed but not checked. Detect platforms for all running VMs at once, or select them manually. Detected appliances are selected for monitoring. Review and save your settings. Untick a VM to leave it out of update checks.": "Máquinas virtuales QEMU con el agente de invitado instalado. Las VM con Linux se actualizan a través de él; las VM con Windows aparecen en la lista, pero no se comprueban. Detecta las plataformas de todas las VM activas a la vez o selecciónalas manualmente. Los sistemas detectados se seleccionan para supervisarlos. Revisa y guarda los ajustes. Desmarca una VM para excluirla de las comprobaciones de actualizaciones.",
 }
