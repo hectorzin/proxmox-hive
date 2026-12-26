@@ -51,7 +51,7 @@ const es = {
   '{name} ({kind} {vmid}): {components}': '{name} ({kind} {vmid}): {components}',
   'Proxmox node: {n}': 'Nodo de Proxmox: {n}',
   'and {n} more': 'y {n} más',
-  '{site}: {n} update available': '{site}: {n} actualización disponible',
+  '{site}: {n} update available': '{site}: hay {n} actualización disponible',
   '{site}: {n} updates available': '{site}: hay {n} actualizaciones disponibles',
   '{site}: check failed': '{site}: error al buscar actualizaciones',
   '{site}: update complete': '{site}: actualización completada',
